@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "product": "MD-7",
+  "updated": "2026-12-24",
+  "repository": "https://github.com/moriarty486/md7_firmware",
+  "boards": {
+    "a": {
+      "name": "Board A",
+      "role": "Display & keyboard",
+      "port": "USB-C Power In",
+      "version": "1.0.0",
+      "released": "2026-12-24",
+      "file": "firmware/md7-board-a.bin",
+      "offset": 0,
+      "size": 1934256,
+      "sha256": "08feaa8472a81f34bead130a932a2c390eefb4a13b3d69389f441d626a5325c2",
+      "project": "hello_world"
+    },
+    "c": {
+      "name": "Board C",
+      "role": "Sound engine",
+      "port": "USB-C Data",
+      "version": "1.0.0",
+      "released": "2026-12-24",
+      "file": "firmware/md7-board-c.bin",
+      "offset": 0,
+      "size": 1714128,
+      "sha256": "74578650a02450fd47723ed14852887410a002a1b34d58e247a1ddf5a5f7e9a8",
+      "project": "ml_synth_sampler_example"
+    }
+  }
+}
