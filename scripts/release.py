@@ -3,16 +3,17 @@
 
 Each MD-7 board is its own ESP-IDF project. The updater flashes one merged
 image at 0x0, so this script merges bootloader + partition table + application
-for Board A and Board C, writes them to firmware/, and records their version,
+for Boards A, B and C, writes them to firmware/, and records their version,
 size, SHA-256 and application project name in manifest.json.
 
-Build both ESP-IDF projects first (idf.py build), then run:
+Build all three ESP-IDF projects first (idf.py build), then run:
 
     python3 scripts/release.py
 
-By default the two project checkouts are expected next to this repository:
-../lvgl_test (Board A) and ../ml_synth_sampler_example (Board C). Point at
-other checkouts with --board-a / --board-c.
+By default the project checkouts are expected next to this repository:
+../lvgl_test (Board A), ../esp_stock_idf_foc (Board B) and
+../ml_synth_sampler_example (Board C). Point at other checkouts with
+--board-a / --board-b / --board-c.
 """
 
 from __future__ import annotations
@@ -38,15 +39,27 @@ BOARDS = [
         "name": "Board A",
         "role": "Display & keyboard",
         "port": "USB-C Power In",
+        "chip": "esp32s3",
         "default_project": "lvgl_test",
         "version_header": "main/core/fw_version.h",
         "image": "firmware/md7-board-a.bin",
+    },
+    {
+        "key": "b",
+        "name": "Board B",
+        "role": "Motor control",
+        "port": "USB-C under AUX2",
+        "chip": "esp32",
+        "default_project": "esp_stock_idf_foc",
+        "version_header": "main/fw_version.h",
+        "image": "firmware/md7-board-b.bin",
     },
     {
         "key": "c",
         "name": "Board C",
         "role": "Sound engine",
         "port": "USB-C Data",
+        "chip": "esp32s3",
         "default_project": "ml_synth_sampler_example",
         "version_header": "main/fw_version.h",
         "image": "firmware/md7-board-c.bin",
@@ -87,9 +100,9 @@ def read_flash_args(build_dir: str):
     return flags, entries
 
 
-def merge_image(esptool: str, build_dir: str, out_path: str):
+def merge_image(esptool: str, chip: str, build_dir: str, out_path: str):
     flags, entries = read_flash_args(build_dir)
-    cmd = [esptool, "--chip", "esp32s3", "merge_bin", "-o", out_path] + flags
+    cmd = [esptool, "--chip", chip, "merge_bin", "-o", out_path] + flags
     for address, filename in entries:
         cmd += [address, filename]
     result = subprocess.run(cmd, cwd=build_dir, capture_output=True, text=True)
@@ -136,12 +149,13 @@ def read_fw_version(project_dir: str, header: str) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board-a", default=os.path.join(REPO_ROOT, "..", "lvgl_test"))
+    parser.add_argument("--board-b", default=os.path.join(REPO_ROOT, "..", "esp_stock_idf_foc"))
     parser.add_argument("--board-c", default=os.path.join(REPO_ROOT, "..", "ml_synth_sampler_example"))
     parser.add_argument("--date", default=datetime.date.today().isoformat())
     args = parser.parse_args()
 
     esptool = find_esptool()
-    projects = {"a": args.board_a, "c": args.board_c}
+    projects = {"a": args.board_a, "b": args.board_b, "c": args.board_c}
 
     manifest = {
         "schema": 1,
@@ -157,7 +171,7 @@ def main() -> None:
         out_path = os.path.join(REPO_ROOT, board["image"])
         os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
-        entries = merge_image(esptool, build_dir, out_path)
+        entries = merge_image(esptool, board["chip"], build_dir, out_path)
         project, app_version = app_project_name(build_dir, entries)
         data = open(out_path, "rb").read()
 

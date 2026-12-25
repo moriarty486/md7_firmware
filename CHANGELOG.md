@@ -1,8 +1,20 @@
 # Changelog
 
-## 1.0.0 — 2026-12-24
+## 1.0.0 — 2026-12-24 (updated 2026-12-25)
 
 First public firmware release, served by the Mach Devices firmware updater.
+
+**All boards**
+
+- USB console handshake (`md7id? <token>` → `MD7ID:<A|B|C>:<version>:<token>`)
+  so the web updater can identify the connected board and block wrong-port
+  flashing before erasing anything.
+
+**Board B — Motor control**
+
+- SimpleFOC motor firmware for the two haptic discs, updated through the front
+  USB-C service port under AUX2.
+- Reports version 1.0.0 to Board A (Settings → Firmware) and to the web updater.
 
 **Board A — Display & keyboard**
 

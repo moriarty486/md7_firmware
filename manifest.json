@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "product": "MD-7",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "repository": "https://github.com/moriarty486/md7_firmware",
   "boards": {
     "a": {
@@ -9,23 +9,35 @@
       "role": "Display & keyboard",
       "port": "USB-C Power In",
       "version": "1.0.0",
-      "released": "2026-12-24",
+      "released": "2026-12-25",
       "file": "firmware/md7-board-a.bin",
       "offset": 0,
-      "size": 1934256,
-      "sha256": "08feaa8472a81f34bead130a932a2c390eefb4a13b3d69389f441d626a5325c2",
+      "size": 1934640,
+      "sha256": "17fea69c0c80a52f8bc529092e449bf66dc84c53bcf84585743c64e660ff9fe6",
       "project": "hello_world"
+    },
+    "b": {
+      "name": "Board B",
+      "role": "Motor control",
+      "port": "USB-C under AUX2",
+      "version": "1.0.0",
+      "released": "2026-12-25",
+      "file": "firmware/md7-board-b.bin",
+      "offset": 0,
+      "size": 593744,
+      "sha256": "748510be8d59e544be8d5c5930e254c06512e187a13f85223dcb93cd18ec685e",
+      "project": "md7_board_b"
     },
     "c": {
       "name": "Board C",
       "role": "Sound engine",
       "port": "USB-C Data",
       "version": "1.0.0",
-      "released": "2026-12-24",
+      "released": "2026-12-25",
       "file": "firmware/md7-board-c.bin",
       "offset": 0,
-      "size": 1714128,
-      "sha256": "74578650a02450fd47723ed14852887410a002a1b34d58e247a1ddf5a5f7e9a8",
+      "size": 1714688,
+      "sha256": "58dff1bc3c0fabd71679ecb77d1f37bca272e776ce8def73ba5defe8464ad071",
       "project": "ml_synth_sampler_example"
     }
   }
