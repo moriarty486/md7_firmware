@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.2 — 2026-12-25
+
+**Board A**
+
+- Settings → Firmware page shows three large colored tiles (Board A dark
+  green, Board B yellow, Board C blue) with only the board name and version.
+- Both WS2812 LEDs flanking AUX2 softly alternate in white while the firmware
+  page is open.
+- Reports version 1.0.2.
+
+**Board C**
+
+- Reports version 1.0.2 to Board A (Settings → Firmware) and to the web
+  updater.
+
 ## 1.0.0 — 2026-12-24 (updated 2026-12-25)
 
 First public firmware release, served by the Mach Devices firmware updater.
