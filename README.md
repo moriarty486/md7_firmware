@@ -28,18 +28,18 @@ files on the `main` branch are always what customers get.
 {
   "schema": 1,
   "product": "MD-7",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "repository": "https://github.com/moriarty486/md7_firmware",
   "boards": {
     "a": {
       "name": "Board A",
       "role": "Display & keyboard",
       "port": "USB-C Power In",
-      "version": "1.0.0",
-      "released": "2026-12-24",
+      "version": "1.0.1",
+      "released": "2026-12-25",
       "file": "firmware/md7-board-a.bin",
       "offset": 0,
-      "size": 1934640,
+      "size": 1934992,
       "sha256": "…",
       "project": "hello_world",
       "nvs": { "offset": 36864, "size": 24576 }

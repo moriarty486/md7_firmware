@@ -1,13 +1,6 @@
 # Changelog
 
-## 1.0.3 — 2026-12-25
-
-**Board C**
-
-- Reports version 1.0.3 to Board A (Settings → Firmware) and to the web
-  updater.
-
-## 1.0.2 — 2026-12-25
+## 1.0.1 — 2026-12-25
 
 **Board A**
 
@@ -16,12 +9,13 @@
 - Both WS2812 LEDs flanking AUX2 softly alternate in white while the firmware
   page is open.
 - Board B and Board C versions are live-polled every 1 s while the firmware
-  page is open; polling stops when the page is closed.
-- Reports version 1.0.2.
+  page is open; polling stops when the page is closed and unanswered boards
+  show `---`.
+- Reports version 1.0.1.
 
 **Board C**
 
-- Reports version 1.0.2 to Board A (Settings → Firmware) and to the web
+- Reports version 1.0.1 to Board A (Settings → Firmware) and to the web
   updater.
 
 ## 1.0.0 — 2026-12-24 (updated 2026-12-25)
