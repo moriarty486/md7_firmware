@@ -12,8 +12,8 @@
       "released": "2026-12-25",
       "file": "firmware/md7-board-a.bin",
       "offset": 0,
-      "size": 1935664,
-      "sha256": "9e5485dfd37dad6ae74faa947d924cdf38fc70564832e89082cfb545681b9172",
+      "size": 1934736,
+      "sha256": "e5d7b388dcb57df36fe3879bdd89a86b54e8c4e5d110ba2dc5dc73184ace40de",
       "project": "hello_world",
       "nvs": {
         "offset": 36864,
