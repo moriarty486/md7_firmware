@@ -146,6 +146,26 @@ def read_fw_version(project_dir: str, header: str) -> str:
     )
 
 
+def read_nvs_range(build_dir: str) -> dict:
+    """Read the NVS partition offset and size from the generated partition table."""
+    path = os.path.join(build_dir, "partition_table", "partition-table.bin")
+    if not os.path.isfile(path):
+        sys.exit(f"missing {path} — build the project first (idf.py build).")
+    data = open(path, "rb").read()
+    for pos in range(0, len(data) - 31, 32):
+        if data[pos : pos + 2] == b"\xeb\xeb":
+            break
+        if data[pos : pos + 2] != b"\xaa\x50":
+            continue
+        # esp_partition_info_t: magic, type, subtype, offset, size, label, flags
+        part_type = data[pos + 2]
+        part_subtype = data[pos + 3]
+        if part_type == 0x01 and part_subtype == 0x02:
+            offset, size = struct.unpack_from("<II", data, pos + 4)
+            return {"offset": offset, "size": size}
+    sys.exit(f"{path}: no NVS data partition found")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--board-a", default=os.path.join(REPO_ROOT, "..", "lvgl_test"))
@@ -174,6 +194,7 @@ def main() -> None:
         entries = merge_image(esptool, board["chip"], build_dir, out_path)
         project, app_version = app_project_name(build_dir, entries)
         data = open(out_path, "rb").read()
+        nvs = read_nvs_range(build_dir)
 
         manifest["boards"][board["key"]] = {
             "name": board["name"],
@@ -186,6 +207,7 @@ def main() -> None:
             "size": len(data),
             "sha256": hashlib.sha256(data).hexdigest(),
             "project": project,
+            "nvs": nvs,
         }
         print(f"{board['name']}: {board['image']} "
               f"v{manifest['boards'][board['key']]['version']} "

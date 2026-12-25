@@ -14,7 +14,11 @@
       "offset": 0,
       "size": 1934640,
       "sha256": "17fea69c0c80a52f8bc529092e449bf66dc84c53bcf84585743c64e660ff9fe6",
-      "project": "hello_world"
+      "project": "hello_world",
+      "nvs": {
+        "offset": 36864,
+        "size": 24576
+      }
     },
     "b": {
       "name": "Board B",
@@ -26,7 +30,11 @@
       "offset": 0,
       "size": 593744,
       "sha256": "748510be8d59e544be8d5c5930e254c06512e187a13f85223dcb93cd18ec685e",
-      "project": "md7_board_b"
+      "project": "md7_board_b",
+      "nvs": {
+        "offset": 36864,
+        "size": 24576
+      }
     },
     "c": {
       "name": "Board C",
@@ -38,7 +46,11 @@
       "offset": 0,
       "size": 1714688,
       "sha256": "58dff1bc3c0fabd71679ecb77d1f37bca272e776ce8def73ba5defe8464ad071",
-      "project": "ml_synth_sampler_example"
+      "project": "ml_synth_sampler_example",
+      "nvs": {
+        "offset": 36864,
+        "size": 24576
+      }
     }
   }
 }

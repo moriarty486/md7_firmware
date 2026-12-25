@@ -39,9 +39,10 @@ files on the `main` branch are always what customers get.
       "released": "2026-12-24",
       "file": "firmware/md7-board-a.bin",
       "offset": 0,
-      "size": 1934256,
+      "size": 1934640,
       "sha256": "…",
-      "project": "hello_world"
+      "project": "hello_world",
+      "nvs": { "offset": 36864, "size": 24576 }
     }
   }
 }
@@ -54,6 +55,7 @@ files on the `main` branch are always what customers get.
 | `size`, `sha256` | Identity of the exact bytes served. |
 | `project` | ESP-IDF application project name inside the image. The updater reads the same field from the connected board before flashing — if it belongs to another board, the update stops before anything is erased. |
 | `version` | Firmware version reported on the MD-7 under Settings → Firmware. |
+| `nvs` | Byte range of the NVS user-data partition (`0x9000`, 24 KB on all three boards). The web updater splits the merged image around this range and skips writing it, so saved settings and calibration survive a one-click update. Ticking “Erase the entire flash before writing” in the manual installer opts into wiping it. |
 
 ## Updating the firmware
 
@@ -88,7 +90,9 @@ files on the `main` branch are always what customers get.
 ## Flashing manually
 
 The store updater is the only supported path, but the merged images also work
-with esptool:
+with esptool. Note that writing the merged image from `0x0` with esptool
+overwrites the NVS user-data partition with `0xFF` — the web updater avoids this
+by splitting the image around the manifest's `nvs` range:
 
 ```sh
 esptool.py --chip esp32s3 write_flash 0x0 md7-board-a.bin

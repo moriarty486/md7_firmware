@@ -9,6 +9,9 @@ First public firmware release, served by the Mach Devices firmware updater.
 - USB console handshake (`md7id? <token>` → `MD7ID:<A|B|C>:<version>:<token>`)
   so the web updater can identify the connected board and block wrong-port
   flashing before erasing anything.
+- One-click updates preserve the NVS user-data partition on Boards A, B and C,
+  so saved settings, presets, sequencer data and motor calibration survive an
+  update. The manifest records each board's NVS range for the updater.
 
 **Board B — Motor control**
 
