@@ -2,21 +2,36 @@
 
 ## 1.0.1 — 2026-12-25
 
-**Board A**
+**Board A — Display & keyboard**
 
-- Settings → Firmware page shows three large colored tiles (Board A dark
-  green, Board B yellow, Board C blue) with only the board name and version.
-- Both WS2812 LEDs flanking AUX2 softly alternate in white while the firmware
-  page is open.
-- Board B and Board C versions are live-polled every 1 s while the firmware
-  page is open; polling stops when the page is closed and unanswered boards
-  show `---`.
+- Corrected drum looper and sequencer BPM/timing by running one step per 16th
+  note; updated loop lengths, sequencer UI and manuals, and migrated saved
+  beat-based patterns without changing their musical timing.
+- Added remote AUX test commands.
+- Settings → Firmware page shows Board A/B/C versions in large themed tiles
+  (dark green, yellow, blue), with Board B and Board C live-polled every 1 s
+  while the page is open.
+- Both WS2812 LEDs flanking AUX2 softly alternate white as the back cue on the
+  firmware page.
+- Added the token-aware USB console identification response
+  (`md7id? <token>` → `MD7ID:A:<version>:<token>`) for the web updater.
 - Reports version 1.0.1.
 
-**Board C**
+**Board B — Motor control**
 
-- Reports version 1.0.1 to Board A (Settings → Firmware) and to the web
-  updater.
+- Added the updater identification handshake during boot and Commander
+  operation, replying with the board ID, firmware version and request token;
+  ESP-IDF project renamed to `md7_board_b`.
+
+**Board C — Sound engine**
+
+- Added 24-bit and 32-bit PCM WAV parsing and conversion.
+- Improved streamed playback prefetching and scrub handling, primed the audio
+  buffer before DJ playback starts, and froze the playhead at zero rate;
+  clarified sequencer timing.
+- Added the USB console identification handshake
+  (`md7id? <token>` → `MD7ID:C:<version>:<token>`) for the web updater.
+- Reports version 1.0.1.
 
 ## 1.0.0 — 2026-12-24 (updated 2026-12-25)
 
