@@ -13,15 +13,6 @@
   while the page is open.
 - Both WS2812 LEDs flanking AUX2 softly alternate white as the back cue on the
   firmware page.
-- Added the token-aware USB console identification response
-  (`md7id? <token>` → `MD7ID:A:<version>:<token>`) for the web updater.
-- Reports version 1.0.1.
-
-**Board B — Motor control**
-
-- Added the updater identification handshake during boot and Commander
-  operation, replying with the board ID, firmware version and request token;
-  ESP-IDF project renamed to `md7_board_b`.
 
 **Board C — Sound engine**
 
@@ -29,9 +20,6 @@
 - Improved streamed playback prefetching and scrub handling, primed the audio
   buffer before DJ playback starts, and froze the playhead at zero rate;
   clarified sequencer timing.
-- Added the USB console identification handshake
-  (`md7id? <token>` → `MD7ID:C:<version>:<token>`) for the web updater.
-- Reports version 1.0.1.
 
 ## 1.0.0 — 2026-12-24 (updated 2026-12-25)
 
