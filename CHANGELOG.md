@@ -44,8 +44,9 @@
   and slow nudging no longer crackle or drop out.
 - Fixed a pop when holding the record to a complete stop and when slowly
   starting it again.
-- The record now stays at the right point after nudging, or after returning
-  from the Fn menu or background playback.
+- Fixed cue drift: after turning the record away and back to the same mark,
+  playback returns to the same point instead of drifting. It also stays in sync
+  after returning from the Fn menu or background playback.
 - Each mode now has its own volume, so changing the Synthesizer volume does not
   affect a record playing in the background in Turntable.
 - **Dual Audio Output** now plays through a USB speaker and the MD-7's own
